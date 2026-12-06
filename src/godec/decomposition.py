@@ -700,11 +700,10 @@ def godec_fmri(
         LGR.info("Inverse wavelet transforming outputs")
         for rank, arrs in godec_outputs.items():
             for name, arr in arrs.items():
-                xformed_arr = idwtmat(arr, cal)
-                # Crop out any spurious extra volumes
+                # With an odd number of volumes, the inverse transform returns one extra volume,
+                # which n_columns crops out.
                 # See https://github.com/ME-ICA/godec/issues/4 for more information
-                xformed_arr = xformed_arr[:, :n_volumes]
-                godec_outputs[rank][name] = xformed_arr
+                godec_outputs[rank][name] = idwtmat(arr, cal, n_columns=n_volumes)
 
     if norm_mode == "dm":
         for outputs in godec_outputs.values():

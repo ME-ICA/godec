@@ -61,7 +61,7 @@ def dwtmat(mmix):
     return mmix_wt, cAlen
 
 
-def idwtmat(mmix_wt, cAl):
+def idwtmat(mmix_wt, cAl, n_columns=None):
     """Apply an inverse discrete wavelet transform to each row of a matrix.
 
     This undoes :func:`~godec.utils.dwtmat`.
@@ -73,19 +73,50 @@ def idwtmat(mmix_wt, cAl):
     cAl : :obj:`int`
         The number of approximation coefficients in each row,
         as returned by :func:`~godec.utils.dwtmat`.
+    n_columns : :obj:`int` or None, optional
+        The number of columns in the matrix that was given to :func:`~godec.utils.dwtmat`.
+        If given, the output is cropped to this many columns, which removes the extra
+        column described in the Notes.
+        If None, the output is not cropped. Default is None.
 
     Returns
     -------
     mmix_iwt : :obj:`numpy.ndarray` of shape (n_rows, n_columns)
         The matrix in its original (for example, time) domain.
-        If the original matrix had an odd number of columns,
-        this output has one extra column at the end, which should be removed.
+        If ``n_columns`` is None and the original matrix had an odd number of columns,
+        this output has one extra column at the end.
+
+    Raises
+    ------
+    ValueError
+        If ``n_columns`` is not a number of columns that could have produced ``mmix_wt``.
+
+    Notes
+    -----
+    The forward transform gives the same number of coefficients for a row with an odd number
+    of columns as for a row with one more column, so the inverse transform cannot tell the two
+    apart and always returns an even number of columns.
+    For a matrix with an odd number of columns, this means one extra column at the end.
+    The other columns match the original matrix, so the extra column can simply be removed,
+    which is what ``n_columns`` does.
+    See https://github.com/ME-ICA/godec/issues/4 and
+    https://github.com/PyWavelets/pywt/issues/564 for more information.
 
     See Also
     --------
     dwtmat : The forward transform.
     """
     mmix_iwt = pywt.idwt(mmix_wt[:, :cAl], mmix_wt[:, cAl:], "db2", axis=-1)
+    if n_columns is not None:
+        n_columns_iwt = mmix_iwt.shape[-1]
+        if n_columns not in (n_columns_iwt - 1, n_columns_iwt):
+            raise ValueError(
+                f"n_columns must be {n_columns_iwt - 1} or {n_columns_iwt} for these "
+                f"coefficients, but {n_columns} was given."
+            )
+
+        mmix_iwt = mmix_iwt[:, :n_columns]
+
     return mmix_iwt
 
 
