@@ -616,11 +616,11 @@ def godec_fmri(
     =============================================================  ========================
     ``dataset_description.json``                                   The settings that were
                                                                    used.
-    ``[prefix_]desc-GODEC_rank-<rank>_lowrankts.nii.gz``           The low-rank piece.
-    ``[prefix_]desc-GODEC_rank-<rank>_bold.nii.gz``                The sparse piece.
-    ``[prefix_]desc-GODECReconstructed_rank-<rank>_bold.nii.gz``   The low-rank piece plus
+    ``[prefix_]rank-<rank>_desc-GODEC_lowrankts.nii.gz``           The low-rank piece.
+    ``[prefix_]rank-<rank>_desc-GODEC_bold.nii.gz``                The sparse piece.
+    ``[prefix_]rank-<rank>_desc-GODECReconstructed_bold.nii.gz``   The low-rank piece plus
                                                                    the sparse piece.
-    ``[prefix_]desc-GODEC_rank-<rank>_errorts.nii.gz``             The noise piece.
+    ``[prefix_]rank-<rank>_desc-GODEC_errorts.nii.gz``             The noise piece.
     =============================================================  ========================
 
     The mean of each voxel is added back to the low-rank piece and the reconstruction,
@@ -754,12 +754,12 @@ def godec_fmri(
         reconstruction_img = unmask(outputs["reconstruction"].T, mask)
         noise_img = unmask(outputs["noise"].T, mask)
 
-        lowrank_img.to_filename(out_dir / f"{prefix}desc-GODEC_rank-{rank}_lowrankts.nii.gz")
-        sparse_img.to_filename(out_dir / f"{prefix}desc-GODEC_rank-{rank}_bold.nii.gz")
+        lowrank_img.to_filename(out_dir / f"{prefix}rank-{rank}_desc-GODEC_lowrankts.nii.gz")
+        sparse_img.to_filename(out_dir / f"{prefix}rank-{rank}_desc-GODEC_bold.nii.gz")
         reconstruction_img.to_filename(
-            out_dir / f"{prefix}desc-GODECReconstructed_rank-{rank}_bold.nii.gz"
+            out_dir / f"{prefix}rank-{rank}_desc-GODECReconstructed_bold.nii.gz"
         )
-        noise_img.to_filename(out_dir / f"{prefix}desc-GODEC_rank-{rank}_errorts.nii.gz")
+        noise_img.to_filename(out_dir / f"{prefix}rank-{rank}_desc-GODEC_errorts.nii.gz")
 
 
 def _check_matrix(arr, name):

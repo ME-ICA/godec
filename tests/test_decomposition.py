@@ -10,10 +10,10 @@ import godec
 from godec import decomposition
 
 OUTPUT_PATTERNS = [
-    "{prefix}desc-GODEC_rank-{rank}_bold.nii.gz",
-    "{prefix}desc-GODEC_rank-{rank}_lowrankts.nii.gz",
-    "{prefix}desc-GODEC_rank-{rank}_errorts.nii.gz",
-    "{prefix}desc-GODECReconstructed_rank-{rank}_bold.nii.gz",
+    "{prefix}rank-{rank}_desc-GODEC_bold.nii.gz",
+    "{prefix}rank-{rank}_desc-GODEC_lowrankts.nii.gz",
+    "{prefix}rank-{rank}_desc-GODEC_errorts.nii.gz",
+    "{prefix}rank-{rank}_desc-GODECReconstructed_bold.nii.gz",
 ]
 
 
@@ -397,10 +397,10 @@ def test_godec_fmri_outputs_add_up(testdata, tmp_path, method, norm_mode, wavele
     lowrank, sparse, noise, reconstruction = (
         nib.load(tmp_path / pattern.format(prefix="TEST_", rank=2)).get_fdata()[mask]
         for pattern in (
-            "{prefix}desc-GODEC_rank-{rank}_lowrankts.nii.gz",
-            "{prefix}desc-GODEC_rank-{rank}_bold.nii.gz",
-            "{prefix}desc-GODEC_rank-{rank}_errorts.nii.gz",
-            "{prefix}desc-GODECReconstructed_rank-{rank}_bold.nii.gz",
+            "{prefix}rank-{rank}_desc-GODEC_lowrankts.nii.gz",
+            "{prefix}rank-{rank}_desc-GODEC_bold.nii.gz",
+            "{prefix}rank-{rank}_desc-GODEC_errorts.nii.gz",
+            "{prefix}rank-{rank}_desc-GODECReconstructed_bold.nii.gz",
         )
     )
     assert lowrank.shape == orig.shape

@@ -70,9 +70,9 @@ mask = nib.load(mask_file).get_fdata().astype(bool)
 
 files = {
     "Original scan": func_file,
-    "Low-rank piece": out_dir / "sub-04570_desc-GODEC_rank-4_lowrankts.nii.gz",
-    "Sparse piece": out_dir / "sub-04570_desc-GODEC_rank-4_bold.nii.gz",
-    "Noise piece": out_dir / "sub-04570_desc-GODEC_rank-4_errorts.nii.gz",
+    "Low-rank piece": out_dir / "sub-04570_rank-4_desc-GODEC_lowrankts.nii.gz",
+    "Sparse piece": out_dir / "sub-04570_rank-4_desc-GODEC_bold.nii.gz",
+    "Noise piece": out_dir / "sub-04570_rank-4_desc-GODEC_errorts.nii.gz",
 }
 pieces = {name: nib.load(path).get_fdata()[mask] for name, path in files.items()}
 

@@ -129,10 +129,10 @@ def test_main_standard_dm(testdata, tmp_path):
     out_files = ["dataset_description.json"]
     for rank in (2, 4, 6):
         out_files += [
-            f"TEST_desc-GODEC_rank-{rank}_bold.nii.gz",
-            f"TEST_desc-GODEC_rank-{rank}_lowrankts.nii.gz",
-            f"TEST_desc-GODEC_rank-{rank}_errorts.nii.gz",
-            f"TEST_desc-GODECReconstructed_rank-{rank}_bold.nii.gz",
+            f"TEST_rank-{rank}_desc-GODEC_bold.nii.gz",
+            f"TEST_rank-{rank}_desc-GODEC_lowrankts.nii.gz",
+            f"TEST_rank-{rank}_desc-GODEC_errorts.nii.gz",
+            f"TEST_rank-{rank}_desc-GODECReconstructed_bold.nii.gz",
         ]
 
     assert sorted(path.name for path in tmp_path.iterdir()) == sorted(out_files)
@@ -168,4 +168,4 @@ def test_module_entry_point(testdata, tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert (tmp_path / "dataset_description.json").is_file()
-    assert (tmp_path / "desc-GODEC_rank-2_bold.nii.gz").is_file()
+    assert (tmp_path / "rank-2_desc-GODEC_bold.nii.gz").is_file()
