@@ -1,30 +1,136 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
+build-backend = "hatchling.build"
 
-[tool.black]
+[project]
+name = "godec"
+description = "A Python implementation of the Go Decomposition algorithm, adapted for fMRI data."
+readme = "README.md"
+license = "LGPL-2.1-only"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [{ name = "godec developers" }]
+maintainers = [{ name = "Taylor Salo", email = "tsalo006@fiu.edu" }]
+keywords = ["fMRI", "neuroimaging", "denoising", "low-rank", "matrix decomposition"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+# Minimum versions follow SPEC 0 (https://scientific-python.org/specs/spec-0000/):
+# Python versions are supported for 3 years after their release,
+# and core dependencies for 2 years after theirs.
+requires-python = ">=3.13"
+dependencies = [
+    "nilearn>=0.12",
+    "numpy>=2.2",
+    "pywavelets>=1.9",
+    "scipy>=1.15",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+duecredit = ["duecredit"]
+dev = [
+    "pre-commit",
+    "ruff",
+    "tox>=4",
+    "tox-uv",
+]
+doc = [
+    "matplotlib>=3.10",
+    "numpydoc>=1.8",
+    "sphinx>=8.2",
+    "sphinx-argparse",
+    "sphinx-copybutton",
+    "sphinx-gallery>=0.18",
+    "sphinx-rtd-theme>=3.0",
+    "sphinxcontrib-bibtex>=2.6",
+]
+tests = [
+    "coverage>=7.10.6",
+    "pytest>=8.4",
+    "pytest-cov>=7",
+]
+
+# Aliases
+all = ["godec[dev,doc,tests]"]
+
+[project.scripts]
+godec = "godec.workflows.godec:_main"
+
+[project.urls]
+Homepage = "https://github.com/ME-ICA/godec"
+Documentation = "https://godec.readthedocs.io"
+Issues = "https://github.com/ME-ICA/godec/issues"
+Source = "https://github.com/ME-ICA/godec"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/godec/_version.py"
+
+[tool.hatch.build.targets.sdist]
+# Keep the 10 MB test dataset out of the source distribution.
+exclude = [".git_archival.txt", ".github", "tests/data"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/godec"]
+
+[tool.pytest.ini_options]
+minversion = "8.4"
+testpaths = ["tests", "src"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--doctest-modules"]
+xfail_strict = true
+log_cli_level = "INFO"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["godec"]
+omit = ["*/godec/_version.py", "*/godec/due.py"]
+
+[tool.coverage.paths]
+source = ["src/godec", "*/site-packages/godec"]
+
+[tool.coverage.report]
+exclude_also = ["if __name__ == .__main__.:"]
+
+[tool.ruff]
 line-length = 99
-target-version = ['py37']
-include = '\.pyi?$'
-exclude = '''
-(
-  /(
-      \.eggs         # exclude a few common directories in the
-    | \.git          # root of the project
-    | \.github
-    | \.hg
-    | \.pytest_cache
-    | _build
-    | build
-    | dist
-  )/
-  | get_version.py
-  | versioneer.py
-  | godec/info.py
-  | godec/_version.py
-  | godec/due.py
-)
-'''
+src = ["src"]
+extend-exclude = ["src/godec/_version.py", "src/godec/due.py"]
 
-[tool.isort]
-profile = "black"
-multi_line_output = 3
+[tool.ruff.lint]
+select = [
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "D",   # pydocstyle
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "NPY", # NumPy-specific rules
+    "PT",  # flake8-pytest-style
+    "RUF", # Ruff-specific rules
+    "SIM", # flake8-simplify
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"docs/conf.py" = ["D"]
+"examples/*.py" = ["D205", "D400", "E402"]
+"tests/*.py" = ["D"]
+
+[tool.ruff.format]
+quote-style = "double"
