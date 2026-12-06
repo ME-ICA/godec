@@ -1,0 +1,38 @@
+What's new
+==========
+
+Unreleased
+----------
+
+Changed
+~~~~~~~
+
+- ``godec`` now needs Python 3.13 or newer, NumPy 2.2 or newer, SciPy 1.15 or newer,
+  nilearn 0.12 or newer, and PyWavelets 1.9 or newer, following SPEC 0.
+- The package is built with ``hatchling`` from a single ``pyproject.toml`` file,
+  and the code lives in a ``src`` folder.
+- The test data are no longer installed with the package.
+- scikit-learn is no longer imported by ``godec`` itself.
+
+Added
+~~~~~
+
+- A ``rng`` argument on :func:`~godec.decomposition.godec_standard`,
+  :func:`~godec.decomposition.godec_greedy_semisoft`, and
+  :func:`~godec.decomposition.godec_fmri`, and a ``--seed`` option on the command line,
+  for repeatable results.
+  Because the functions now draw from their own random number generator,
+  :func:`numpy.random.seed` no longer affects them.
+- A ``--version`` option on the command line.
+- The chosen method is now recorded in ``dataset_description.json``.
+- Clear error messages for settings that are out of range.
+- This documentation.
+
+Fixed
+~~~~~
+
+- :func:`~godec.decomposition.godec_fmri` no longer starts file names with an underscore
+  when no prefix is given.
+- :func:`~godec.decomposition.godec_fmri` creates the output folder if it does not exist.
+- :func:`~godec.decomposition.godec_fmri` raises an error for an unknown ``method`` or
+  ``norm_mode`` instead of quietly falling back to another one.

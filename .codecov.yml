@@ -15,7 +15,6 @@ coverage:
         threshold: 0
 
 ignore:
-  - "godec/tests/"
-  - "godec/due.py"
-  - "godec/_version.py"
-  - "godec/info.py"
+  - "tests/"
+  - "src/godec/due.py"
+  - "src/godec/_version.py"
