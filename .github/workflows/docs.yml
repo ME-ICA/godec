@@ -1,0 +1,80 @@
+# Build the documentation, and publish it to GitHub Pages (https://me-ica.github.io/godec/)
+# when a change lands on main.
+# Pull requests only build the documentation. The rendered HTML is kept as a "docs-html"
+# artifact on the workflow run, so that the changed pages can be downloaded and previewed.
+#
+# Publishing needs GitHub Pages to be turned on for the repository, with
+# "GitHub Actions" as the source (Settings > Pages > Build and deployment).
+
+name: Docs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+# Force tox and sphinx to use color
+env:
+  FORCE_COLOR: true
+
+# Cancel superseded builds of a pull request, but let a deployment from main finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The version number comes from git tags, which a shallow clone does not have.
+          fetch-depth: 0
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.4.2
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install tox
+        run: |
+          uv tool install --with=tox-uv tox
+      - name: Build the documentation
+        run: tox -v --exit-and-dump-after 1200 -e docs
+      - name: Keep the HTML for previewing
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-html
+          path: docs/_build/html
+      - name: Package the HTML for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs/_build/html
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

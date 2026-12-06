@@ -73,13 +73,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
         if: ${{ always() }}
 
-  check:
-    name: ${{ matrix.toxenv }}
+  # The documentation is built (and published) by the "Docs" workflow, in docs.yml.
+  lint:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        toxenv: ['lint', 'docs']
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -95,4 +91,4 @@ jobs:
         run: |
           uv tool install --with=tox-uv tox
       - name: Run tox
-        run: tox -v --exit-and-dump-after 1200 -e ${{ matrix.toxenv }}
+        run: tox -v --exit-and-dump-after 1200 -e lint
