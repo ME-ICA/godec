@@ -1,0 +1,28 @@
+# Tests, linting, and package builds run on GitHub Actions (see .github/workflows).
+# CircleCI builds the documentation and keeps the rendered HTML as an artifact,
+# so that the pages changed by a pull request can be previewed from the "Artifacts" tab.
+version: 2.1
+
+jobs:
+  build_docs:
+    docker:
+      - image: cimg/python:3.13
+    steps:
+      - checkout
+      - run:
+          name: Install godec with the documentation dependencies
+          command: |
+            python -m venv ~/venv
+            ~/venv/bin/python -m pip install --upgrade pip
+            ~/venv/bin/python -m pip install ".[doc]"
+      - run:
+          name: Build the documentation
+          command: ~/venv/bin/python -m sphinx -W --keep-going -b html docs docs/_build/html
+      - store_artifacts:
+          path: docs/_build/html
+          destination: docs
+
+workflows:
+  build_docs:
+    jobs:
+      - build_docs
