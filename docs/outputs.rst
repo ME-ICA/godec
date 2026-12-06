@@ -10,17 +10,17 @@ and ``[prefix_]`` stands for the optional prefix.
 ``dataset_description.json``
     A small text file that records the version of ``godec`` and the settings that were used.
 
-``[prefix_]desc-GODEC_rank-<rank>_lowrankts.nii.gz``
+``[prefix_]rank-<rank>_desc-GODEC_lowrankts.nii.gz``
     The **low-rank** piece: the signals that are shared across many voxels.
 
-``[prefix_]desc-GODEC_rank-<rank>_bold.nii.gz``
+``[prefix_]rank-<rank>_desc-GODEC_bold.nii.gz``
     The **sparse** piece: the larger, more local signals that the low-rank piece does not
     explain.
 
-``[prefix_]desc-GODECReconstructed_rank-<rank>_bold.nii.gz``
+``[prefix_]rank-<rank>_desc-GODECReconstructed_bold.nii.gz``
     The **reconstruction**: the low-rank piece plus the sparse piece.
 
-``[prefix_]desc-GODEC_rank-<rank>_errorts.nii.gz``
+``[prefix_]rank-<rank>_desc-GODEC_errorts.nii.gz``
     The **noise** piece: what is left of the data after removing the reconstruction.
 
 All four images have the same shape as the input scan.

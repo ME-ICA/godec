@@ -13,6 +13,10 @@ Changed
   and the code lives in a ``src`` folder.
 - The test data are no longer installed with the package.
 - scikit-learn is no longer imported by ``godec`` itself.
+- The ``rank`` entity now comes before ``desc`` in the names of the files that
+  :func:`~godec.decomposition.godec_fmri` writes
+  (for example, ``rank-2_desc-GODEC_bold.nii.gz`` instead of
+  ``desc-GODEC_rank-2_bold.nii.gz``).
 
 Added
 ~~~~~
