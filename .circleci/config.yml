@@ -8,7 +8,15 @@ jobs:
     docker:
       - image: cimg/python:3.13
     steps:
-      - checkout
+      # The deploy key that CircleCI holds for this repository is no longer accepted by
+      # GitHub, so the built-in "checkout" step fails. The repository is public, so clone it
+      # over HTTPS instead.
+      - run:
+          name: Check out the code over HTTPS
+          command: |
+            git clone https://github.com/ME-ICA/godec.git .
+            git fetch origin "$CIRCLE_SHA1"
+            git checkout --detach "$CIRCLE_SHA1"
       - run:
           name: Install godec with the documentation dependencies
           command: |
