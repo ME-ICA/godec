@@ -66,6 +66,7 @@ sphinx_gallery_conf = {
 
 # -- Options for HTML output -------------------------------------------------------------------
 html_theme = "sphinx_rtd_theme"
+html_baseurl = "https://me-ica.github.io/godec/"
 html_static_path = ["_static"]
 html_theme_options = {"navigation_depth": 3}
 html_context = {

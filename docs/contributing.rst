@@ -61,6 +61,19 @@ Please write them in plain language:
 say what a function does and what each setting changes before going into technical detail.
 
 
+Continuous integration
+----------------------
+
+Every pull request is checked by `GitHub Actions <https://github.com/ME-ICA/godec/actions>`_:
+
+-   The **Tox** workflow runs the tests and the style checks.
+-   The **Docs** workflow builds this documentation.
+    To preview the pages changed by a pull request,
+    download the ``docs-html`` artifact from the workflow run and open ``index.html``.
+    When a pull request is merged into ``main``,
+    the same workflow publishes the documentation to https://me-ica.github.io/godec/.
+
+
 Updating the supported versions
 -------------------------------
 

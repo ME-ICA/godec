@@ -66,7 +66,7 @@ godec = "godec.workflows.godec:_main"
 
 [project.urls]
 Homepage = "https://github.com/ME-ICA/godec"
-Documentation = "https://godec.readthedocs.io"
+Documentation = "https://me-ica.github.io/godec/"
 Issues = "https://github.com/ME-ICA/godec/issues"
 Source = "https://github.com/ME-ICA/godec"
 

@@ -4,7 +4,7 @@ Go Decomposition in Python, with wrappers for working with fMRI data.
 
 [![Tox](https://github.com/ME-ICA/godec/actions/workflows/tox.yml/badge.svg)](https://github.com/ME-ICA/godec/actions/workflows/tox.yml)
 [![Codecov](https://codecov.io/gh/ME-ICA/godec/branch/main/graph/badge.svg?token=GEKDT6R0B7)](https://codecov.io/gh/ME-ICA/godec)
-[![Documentation](https://readthedocs.org/projects/godec/badge/?version=latest)](https://godec.readthedocs.io)
+[![Docs](https://github.com/ME-ICA/godec/actions/workflows/docs.yml/badge.svg)](https://me-ica.github.io/godec/)
 [![SPEC 0](https://img.shields.io/badge/SPEC-0-green?labelColor=%23004811&color=%235CA038)](https://scientific-python.org/specs/spec-0000/)
 
 GODEC splits a data matrix into three pieces:
@@ -39,7 +39,7 @@ On an fMRI scan, from the command line:
 godec --data bold.nii.gz --mask mask.nii.gz --out-dir godec_results --ranks 2 4
 ```
 
-See the [documentation](https://godec.readthedocs.io) for a plain-language explanation of the
+See the [documentation](https://me-ica.github.io/godec/) for a plain-language explanation of the
 method, worked examples, and a description of every function and output file.
 
 ## Development
