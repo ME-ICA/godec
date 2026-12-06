@@ -69,15 +69,37 @@ def test_dwtmat(n_columns):
         np.testing.assert_allclose(arr_wt[i_row], np.hstack((approximation, detail)))
 
 
-@pytest.mark.parametrize("n_columns", [16, 17, 75])
+@pytest.mark.parametrize("n_columns", [16, 17, 75, 239, 240])
 def test_dwtmat_idwtmat_round_trip(n_columns):
-    """The inverse transform recovers the original data, apart from a possible extra column."""
+    """The inverse transform recovers the original data when it is told the original size."""
+    rng = np.random.default_rng(0)
+    arr = rng.standard_normal((5, n_columns))
+
+    arr_wt, n_approx = utils.dwtmat(arr)
+    arr_iwt = utils.idwtmat(arr_wt, n_approx, n_columns=n_columns)
+
+    assert arr_iwt.shape == arr.shape
+    np.testing.assert_allclose(arr_iwt, arr, atol=1e-10)
+
+
+@pytest.mark.parametrize("n_columns", [16, 17, 75, 239, 240])
+def test_idwtmat_without_n_columns(n_columns):
+    """Without the original size, odd-length inputs come back with one extra column."""
     rng = np.random.default_rng(0)
     arr = rng.standard_normal((5, n_columns))
 
     arr_wt, n_approx = utils.dwtmat(arr)
     arr_iwt = utils.idwtmat(arr_wt, n_approx)
 
-    # Odd-length inputs come back with one extra column.
     assert arr_iwt.shape == (5, n_columns + (n_columns % 2))
     np.testing.assert_allclose(arr_iwt[:, :n_columns], arr, atol=1e-10)
+
+
+@pytest.mark.parametrize("n_columns", [0, 16, 19, 20])
+def test_idwtmat_bad_n_columns(n_columns):
+    """A size that the coefficients could not have come from is an error."""
+    rng = np.random.default_rng(0)
+    arr_wt, n_approx = utils.dwtmat(rng.standard_normal((5, 17)))
+
+    with pytest.raises(ValueError, match="n_columns must be 17 or 18"):
+        utils.idwtmat(arr_wt, n_approx, n_columns=n_columns)

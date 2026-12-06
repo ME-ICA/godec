@@ -26,6 +26,9 @@ Added
 - A ``--version`` option on the command line.
 - The chosen method is now recorded in ``dataset_description.json``.
 - Clear error messages for settings that are out of range.
+- A ``n_columns`` argument on :func:`~godec.utils.idwtmat`, which crops the extra column
+  that the inverse wavelet transform returns for data with an odd number of columns
+  (`#4 <https://github.com/ME-ICA/godec/issues/4>`_).
 - This documentation.
 
 Fixed
