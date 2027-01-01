@@ -68,7 +68,7 @@ jobs:
         run: tox -v --exit-and-dump-after 1200 -e "py${PYTHON_VERSION//./}-${DEPENDS}"
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
         if: ${{ always() }}
